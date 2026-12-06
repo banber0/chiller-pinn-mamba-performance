@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.test-tmp/
+build/
+dist/
+configs/paths.local.json
+configs/server.local.json
+artifacts/**
+results/**
+!artifacts/**/
+!results/**/
+!**/.gitkeep

@@ -1,0 +1,11 @@
+{
+  "status": "TO_BE_DETERMINED_BY_USER",
+  "ssh_host": null,
+  "ssh_port": null,
+  "project_root": null,
+  "data_root": null,
+  "python_executable_or_conda_environment": null,
+  "gpu_allocation": null,
+  "scheduler": null,
+  "note": "Metadata template only. No automatic SSH connection, allocation, upload or training."
+}

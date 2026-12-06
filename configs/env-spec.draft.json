@@ -1,0 +1,11 @@
+{
+  "status": "DRAFT_SERVER_UNKNOWN_NOT_INSTALLABLE_AS_IS",
+  "provider": null,
+  "os": "Linux proposed for official Mamba-1 CUDA implementation",
+  "python": "3.11 proposed; verify against selected server stack",
+  "torch_version": null,
+  "torch_cuda_build": null,
+  "mamba_source_commit": "e9594ce1c732d97440f0332fdc43170a2294dbfa",
+  "installation_order": ["record server OS, GPU, driver, toolkit and existing environment", "choose and install compatible CUDA-enabled PyTorch if needed", "install project data extra", "install pinned Mamba source with MAMBA_KEEP_CUDA_BUILD=TRUE and --no-build-isolation", "run server/preflight.sh and save successful forward/backward witness", "lock exact dependencies and validate documented invocation"],
+  "smoke": {"command": "python run.py smoke-mamba --output artifacts/protocol/mamba_smoke.json", "success": "exit 0, status PASS, finite nonzero gradients; implementation check only"}
+}

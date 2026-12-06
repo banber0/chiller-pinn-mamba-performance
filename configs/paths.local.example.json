@@ -1,0 +1,7 @@
+{
+  "project_root": "G:/pinn_mamba/performance-study",
+  "mamba_source": "G:/pinn_mamba/mamba",
+  "pinn_reference_source": "G:/pinn_mamba/PINNs",
+  "data_root": "H:/a研究生/data/ASHRAE RP-1043(1)/Chiller Data",
+  "training_location": "server"
+}

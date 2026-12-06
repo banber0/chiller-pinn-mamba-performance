@@ -1,0 +1,22 @@
+{
+  "status": "DRAFT_NOT_FROZEN",
+  "task": "current normal-operation chiller performance estimation",
+  "raw_inputs": ["TEI", "TCI", "TWE_set", "FWE", "FWC"],
+  "processed_inputs": ["T_e_in_C", "T_c_in_C", "T_e_set_C", "m_e_kg_s", "m_c_kg_s"],
+  "raw_targets": ["kW", "TEO", "TCO"],
+  "processed_targets": ["P_kW", "T_e_out_C", "T_c_out_C"],
+  "derived_metrics": ["Qe_kW", "Qc_kW", "COP", "energy_residual_kW"],
+  "source_units": {"TEI": null, "TCI": null, "TWE_set": null, "FWE": null, "FWC": null, "kW": null, "TEO": null, "TCO": null},
+  "included_trials": null,
+  "power_measurement_boundary": null,
+  "fluid_properties": null,
+  "normal_status_evidence": null,
+  "stable_rules": null,
+  "condition_mapping": null,
+  "split_assignments": null,
+  "source_row_id": "file_sha256 + sheet + original_1_based_Excel_row",
+  "fit_preprocessing_on": "T only",
+  "split_before_windowing": true,
+  "allow_current_or_past_target_inputs": false,
+  "note": "Null fields require source evidence before dataset build or training."
+}

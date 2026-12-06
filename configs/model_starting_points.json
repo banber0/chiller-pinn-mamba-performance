@@ -1,0 +1,8 @@
+{
+  "status": "PLANNED_NOT_IMPLEMENTED_OR_TUNED",
+  "pinn": {"inputs": 5, "outputs": 3, "hidden_widths": [32, 32], "activation": "tanh"},
+  "mamba": {"generation": 1, "input_features": 5, "d_model": 32, "d_state": 16, "d_conv": 4, "expand": 2, "blocks": 1, "readout": "last", "outputs": 3},
+  "training": {"development_seed": 17, "formal_seeds": [17, 42, 2026], "window_length_start": 32, "max_window_length_for_common_targets": 64, "optimizer": "AdamW", "learning_rate_start": 0.001, "batch_size_start": 128, "max_epochs_per_stage": 200, "patience": 20, "lambda_energy_start": 0.1, "lambda_bounds_start": 0.1, "max_development_configs_per_complete_system": 12},
+  "stages": ["train PINN on T and select using V", "freeze PINN and train temporal correction through compatibility layer"],
+  "note": "Values transcribed from the supplied plan; not measured results. Formal configurations depend on data gates and server checks."
+}

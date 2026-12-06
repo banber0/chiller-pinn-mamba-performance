@@ -1,0 +1,6 @@
+{
+  "recorded_date": "2026-12-04",
+  "mamba": {"repository": "https://github.com/state-spaces/mamba.git", "commit": "e9594ce1c732d97440f0332fdc43170a2294dbfa", "local_path": "G:/pinn_mamba/mamba", "selected_implementation": "mamba_ssm.modules.mamba_simple.Mamba", "use": "Mamba-1 backbone; server installation and witness pending"},
+  "PINNs": {"repository": "https://github.com/maziarraissi/PINNs.git", "commit": "932f50a2d8ef4e80d1456bbae6887a73ff5166ef", "local_path": "G:/pinn_mamba/PINNs", "use": "Reference only; implement algebraic thermodynamic regressor in PyTorch"},
+  "research_plan": {"snapshot": "docs/RESEARCH_PLAN.md", "source": "C:/Users/Lenovo/Documents/ChatGPT/pinn&pgnn/refine-logs/第二条路线_从零到论文完整方案.md"}
+}
