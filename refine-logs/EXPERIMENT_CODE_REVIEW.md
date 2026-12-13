@@ -1,5 +1,7 @@
 # 训练前实现审查 — 2026-12-04
 
+> 本文是保留的数据/实现验收证据，不是当前操作手册。最新状态见[当前交付报告](../docs/USB_RELEASE_REPORT.md)，训练按最新清单执行。
+
 依据experiment-bridge的CODE_REVIEW阶段，使用新上下文Codex审查代理；路由gpt-6-astra/xhigh。类别：同系列临时审查，不视作独立认证。范围为staging源码、原研究方案、G盘准备数据；未训练真实数据。
 
 ## 首轮及修复

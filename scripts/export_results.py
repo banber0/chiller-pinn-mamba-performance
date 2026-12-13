@@ -11,7 +11,7 @@ def main():
     root=Path(__file__).resolve().parents[1]
     if a.output.exists():raise ValueError("Archive exists")
     selected=[root/name for name in ("run.py","README.md","pyproject.toml")]
-    for folder in ("src","scripts","server","configs","docs","results","artifacts","refine-logs","idea-stage"):
+    for folder in ("src","scripts","server","configs","docs","results","artifacts","refine-logs"):
         selected.extend(path for path in (root/folder).rglob("*") if path.is_file() and "__pycache__" not in path.parts and path.suffix!=".pyc")
     if a.output.resolve() in [p.resolve() for p in selected]:raise ValueError("Output must be outside the archived directories; use exports/")
     a.output.parent.mkdir(parents=True,exist_ok=True);manifest={}

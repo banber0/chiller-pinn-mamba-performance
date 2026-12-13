@@ -4,7 +4,7 @@
 
 本项目基于 ASHRAE RP-1043 冷机试验数据，研究如何结合当前工况、运行历史和热平衡约束，预测压缩机功率及蒸发器、冷凝器出水温度。仓库提供数据处理、基线与消融模型、两阶段训练、验证集选优、配置冻结和结果导出流程。
 
-[训练操作清单](docs/USB_TRAINING_CHECKLIST.md) · [研究计划](docs/RESEARCH_PLAN.md) · [模型实现](docs/IMPLEMENTATION.md) · [常见问题](docs/TRAINING_FAQ.md)
+**只使用 `main` 分支当前版本。** 唯一训练入口为 [训练操作清单](docs/USB_TRAINING_CHECKLIST.md) · [研究计划](docs/RESEARCH_PLAN.md) · [模型实现](docs/IMPLEMENTATION.md) · [常见问题](docs/TRAINING_FAQ.md)
 
 > **当前状态（2026-12-13）：** 已交付训练前工程与 Windows/WSL 迁移流程；23 项本地合成测试通过，五套准备数据划分检查通过。目标机 CUDA/Mamba 验收和真实数据训练尚未完成，当前没有实测模型排名或性能提升结论。
 
@@ -144,7 +144,7 @@ bash server/preflight.sh
 
 仅从 GitHub 克隆时跳过 `verify_bundle.py`；其余命令仍要求数据与上游源码已就位。安装失败的处理和日志保存命令见[FAQ](docs/TRAINING_FAQ.md)与[完整清单](docs/USB_TRAINING_CHECKLIST.md)。
 
-WSL 配置与旧服务器路线使用不同 Mamba 包版本。选择一套环境并固定后完成正式比较，不在实验途中混用或升级。CPU 合成测试不能代替官方 Mamba 的 CUDA 验收。
+当前统一使用 `env_wsl2080.json` 与 `mamba_compat` 安装路线；原始上游版本记录仅用于追溯。Linux 服务器同样遵循此训练流程，平台准备差异见[服务器说明](docs/SERVER_TRAINING.md)。CPU 合成测试不能代替官方 Mamba 的 CUDA 验收。
 
 ### 3. 运行 S1_1 开发实验
 
@@ -204,7 +204,7 @@ performance-study/
 └── run.py                   # 命令行入口
 ```
 
-有效起点配置为 [data_v1.json](configs/data_v1.json) 与 [train_development.json](configs/train_development.json)。早期 `*.draft.json` 与 `model_starting_points.json` 仅用于历史追溯，不参与当前入口。
+有效起点配置为 [data_v1.json](configs/data_v1.json) 与 [train_development.json](configs/train_development.json)。早期配置草稿、重复文档和旧打包入口已从当前版本移除。
 
 ## 验证与复现状态
 

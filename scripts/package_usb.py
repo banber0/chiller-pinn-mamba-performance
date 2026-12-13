@@ -25,9 +25,9 @@ def main():
         if raw_lookup.get(trial["file"])!=trial["file_sha256"]:raise ValueError("Included raw trial differs from prepared data")
     write_json(root/"artifacts/protocol/usb_raw_manifest.json",{"local_directory_file_count":len(raw_files),"total_bytes":sum(r["bytes"] for r in raw_manifest),"scope":"Every file in the user's local Chiller Data directory. Training cohort remains normal/normal1/normal2.","files":raw_manifest})
     selected=[root/name for name in ("README.md","run.py","pyproject.toml",".gitignore",".gitattributes")]
-    folders=("src","scripts","tests","server","docs","configs","refine-logs","idea-stage","artifacts/data/dataset_v1","artifacts/data/inspection_full_20261204","artifacts/splits/v1","artifacts/protocol")
+    folders=("src","scripts","tests","server","docs","configs","refine-logs","artifacts/data/dataset_v1","artifacts/data/inspection_full_20261204","artifacts/splits/v1","artifacts/protocol")
     for folder in folders:selected.extend(path for path in (root/folder).rglob("*") if path.is_file())
-    selected=[p for p in selected if "__pycache__" not in p.parts and p.suffix!=".pyc" and not p.name.endswith(".draft.json") and p.name not in {"model_starting_points.json","paths.local.example.json"}]
+    selected=[p for p in selected if "__pycache__" not in p.parts and p.suffix!=".pyc"]
     a.output.parent.mkdir(parents=True,exist_ok=True);manifest={}
     with zipfile.ZipFile(a.output,"w",zipfile.ZIP_DEFLATED,compresslevel=6,allowZip64=True) as archive:
         def add(name,data):
