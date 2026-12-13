@@ -33,7 +33,7 @@ def parameter_hash(module):
     return h.hexdigest()
 
 
-def train_neural(model,x,y,xv,yv,metav,config,device,reference_only=False):
+def train_neural(model,x,y,xv,yv,metav,config,device,reference_only=False,progress_path=None):
     import torch
     from ..physics.torch_ops import energy_loss,boundary_loss
     model.to(device)
@@ -74,6 +74,10 @@ def train_neural(model,x,y,xv,yv,metav,config,device,reference_only=False):
         score=selection_score(yv,pred,metav,model.pre["y_scale"])
         if not np.isfinite(score):raise FloatingPointError("Nonfinite validation predictions/score")
         logs.append({"stage":"reference" if reference_only else "main","epoch":epoch,"train_loss":total/len(x),"validation_score":score})
+        if progress_path:
+            with Path(progress_path).open("a",encoding="utf-8") as handle:handle.write(json.dumps(logs[-1],allow_nan=False)+"\n")
+        if epoch==1 or epoch%10==0:
+            print(f"{logs[-1]['stage']} epoch={epoch} loss={total/len(x):.6g} V={score:.6g}",flush=True)
         if score<best:
             best=score;best_state=copy.deepcopy(model.state_dict());bad=0
         else:
@@ -102,7 +106,7 @@ def _budget_register(run_root,model_id,split_id,config,fraction):
 
 def validate_training_config(config):
     for key in ("width","a03_d_state","lstm_width","d_state","d_conv","expand","window_length","batch_size","max_epochs","patience","cpu_threads"):
-        if not isinstance(config[key],int) or config[key]<1:
+        if isinstance(config[key],bool) or not isinstance(config[key],int) or config[key]<1:
             raise ValueError(f"Positive integer required: {key}")
     for key in ("learning_rate","ridge_alpha"):
         if config[key]<=0:
@@ -110,6 +114,12 @@ def validate_training_config(config):
     for key in ("weight_decay","lambda_energy","lambda_raw","lambda_bounds"):
         if config[key]<0:
             raise ValueError(f"Nonnegative value required: {key}")
+    for key in ("learning_rate","ridge_alpha","weight_decay","lambda_energy","lambda_raw","lambda_bounds","xgb_learning_rate","xgb_subsample","xgb_colsample_bytree"):
+        if not np.isfinite(config[key]):raise ValueError(f"Finite value required: {key}")
+    for key in ("xgb_n_estimators","xgb_max_depth"):
+        if not isinstance(config[key],int) or config[key]<1:raise ValueError(f"Positive integer required: {key}")
+    if config["xgb_learning_rate"]<=0:raise ValueError("Positive XGBoost learning rate required")
+    if not all(0<config[key]<=1 for key in ("xgb_subsample","xgb_colsample_bytree")):raise ValueError("XGBoost sampling fractions must be in (0,1]")
 
 
 def train_run(dataset,split,config_path,model_id,seed,run_root,run_id,device="cuda",fraction=1.,subset_seed=101,phase="development",reference_run=None):
@@ -193,7 +203,7 @@ def train_run(dataset,split,config_path,model_id,seed,run_root,run_id,device="cu
                 reference_start=time.perf_counter()
                 if reference_run is None:
                     torch.manual_seed(seed)
-                    logs.extend(train_neural(model,x,y,xv,yv,metav,config,device,True))
+                    logs.extend(train_neural(model,x,y,xv,yv,metav,config,device,True,output/"train_progress.jsonl"))
                     if device.startswith("cuda"):torch.cuda.synchronize()
                     reference_seconds=time.perf_counter()-reference_start
                 else:
@@ -214,7 +224,7 @@ def train_run(dataset,split,config_path,model_id,seed,run_root,run_id,device="cu
                 frozen_reference=parameter_hash(model.base)
                 model.freeze_reference()
             torch.manual_seed(seed)
-            logs.extend(train_neural(model,x,y,xv,yv,metav,config,device))
+            logs.extend(train_neural(model,x,y,xv,yv,metav,config,device,progress_path=output/"train_progress.jsonl"))
             if frozen_reference and frozen_reference!=parameter_hash(model.base):
                 raise RuntimeError("Reference parameters changed during correction stage")
             torch.save({"state_dict":model.cpu().state_dict()},output/"checkpoint.pt")
@@ -307,6 +317,7 @@ def predict_run(run,dataset,split,role,device="cuda",variant=None,output=None):
 
 def freeze_config(run,output):
     run=Path(run);spec=read_json(run/"config.json")
+    if spec["source"]!=code_identity():raise ValueError("Cannot freeze a run produced by different project code")
     status=read_json(run/"run_status.json")
     if status["status"]!="COMPLETE" or spec["phase"]!="development":
         raise ValueError("Select a completed development run using V only")

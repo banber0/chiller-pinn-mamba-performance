@@ -1,5 +1,7 @@
 # 冷机性能研究：PINN参考 + Mamba历史修正
 
+**2026-12-07 U盘迁移版：优先阅读 [换电脑训练完整清单](docs/USB_TRAINING_CHECKLIST.md)。** 新包带完整本地原始数据，支持Windows→WSL2训练、候选配置与运行编号、训练进度记录和结果导出。针对2080准备的固定兼容安装配置位于configs/env_wsl2080.json，目标机CUDA验收仍待执行；它与下方原服务器安装路线使用不同Mamba包版本，请选择并固定一套环境。
+
 代码位置：`G:\pinn_mamba\performance-study`。本项目用于服务器训练；本地已经完成数据准备和可在CPU上执行的实现验证，尚无真实模型训练结果。
 
 **从这里继续：阅读 `docs/SERVER_TRAINING.md`，上传 `dist/` 中的压缩包，先在服务器执行环境预检，再开始开发训练。** 服务器地址、GPU及CUDA版本之后确定。

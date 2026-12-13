@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_NOT_GPU_VALIDATED",
+  "profile": "wsl2080-cu124-v1",
+  "os": "Ubuntu 22.04 x86_64 under WSL2, or native Ubuntu 22.04",
+  "python": "3.10",
+  "torch": "2.6.0+cu124",
+  "cuda_toolkit": "12.4",
+  "mamba": "2.2.6.post3",
+  "mamba_commit": "10b5d6358f27966f6a40e4bf0baa17a460688128",
+  "mamba_source": "../mamba_compat",
+  "triton": "3.2.0",
+  "optional_causal_conv1d": "not installed; official Mamba-1 uses its PyTorch convolution path plus CUDA selective scan",
+  "device": "one NVIDIA CUDA GPU; RTX 2080 expected compute capability 7.5; verify on target",
+  "reported_vram_GB": 32,
+  "max_parallel_training_jobs": 1,
+  "precision": "float32",
+  "build_jobs": 2,
+  "validation": ["pip check", "CPU synthetic regression tests", "five fixed data splits", "official Mamba CUDA forward/backward", "all Mamba wrappers", "single development run V-only"],
+  "note": "Compatibility installation profile, not a validated environment lock. Save pip freeze after target preflight. Original upstream snapshot remains included. Use one profile for all formal comparisons."
+}
